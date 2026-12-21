@@ -6,6 +6,18 @@ I’m a software engineering student at FAST-NUCES in Pakistan. I like building 
 
 ![Portfolio home with the purple jelly character](screenshots/home.webp)
 
+## About this portfolio
+
+I’m Muhammad Hadi. I built this site to let visitors try three things I care about in software.
+
+- **How something feels.** Pull the character a little and let go. Then try a longer drag. The same gesture can stretch a surface or turn one character into three.
+- **How something plays.** In [Pulse Jump](https://hadi-jelly-portfolio.vercel.app/#jump), compare a quick tap with a sustained press. The timing of the input changes the jump.
+- **How something helps.** [Forma](https://github.com/iemprobably-hadi/forma#about-forma) is my file studio. Its starting point was a student’s everyday problem of getting lecture material into a useful format without sending the whole document away.
+
+## What changed after the first build
+
+The portfolio and game share a rendering budget. A detailed jelly surface is worth drawing while someone interacts with it, but that work competes with the game during a run. I added [adaptive jelly resolution and game-time rendering changes](https://github.com/iemprobably-hadi/hadi-jelly-portfolio/commit/ccb42a2). I then added an [opt-in frame test](https://github.com/iemprobably-hadi/hadi-jelly-portfolio/commit/93c0773) to compare the hero and the game separately. A smooth opening screen alone tells me very little about how a jump will feel.
+
 ## Design philosophy
 
 I wanted a portfolio that demonstrates engineering through interaction rather than relying exclusively on static project cards. The visual direction is jellimorphism: soft, elastic surfaces and playful movement balanced against professional typography, readable content and clear navigation.
@@ -16,7 +28,7 @@ The interactive character, playable game and standalone Forma utility represent 
 
 - **The character** follows the page as you scroll. Tap to switch roles, or drag far enough to split it into Ada, Bit and Pip. The [motion code](src/scene/actor.js) handles the pull and release. A [shader](src/scene/surface.js) draws the reflections.
 - **Pulse Jump** runs the physics at 120 steps per second, independently of the display refresh rate. Tap or hold to jump. Escape freezes the run. [Game source](src/game.js)
-- **Forma** started with a simple question. Why upload a private document just to reorder its pages? The [standalone project](https://github.com/iemprobably-hadi/forma) has a browser edition and a local Python service.
+- **[Forma](https://forma-hadi.vercel.app/)** brings 29 tools into one workspace. A PDF can become a set of slides, editable notes or individual images. I separated in-browser work from conversions that need native software, then built tests that open the exported files and check what survived. [Read the engineering story](https://github.com/iemprobably-hadi/forma#how-i-built-it).
 
 ## Engineering challenges and trade-offs
 
