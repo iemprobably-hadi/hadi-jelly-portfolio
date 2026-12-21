@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hadi · Frame test</title>
+<style>body{margin:0}iframe{width:100%;height:100%;position:fixed;inset:0;border:0}output{position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(365px,88%);padding:12px;background:#21163af5;color:white;border-radius:20px;font:600 14px/1.5 system-ui;text-align:center;pointer-events:none;white-space:pre-line}</style>
+<iframe src="/" title="Portfolio"></iframe><output>Loading frame test…</output>
+<script>
+const frame=document.querySelector('iframe'),out=document.querySelector('output')
+frame.onload=async()=>{
+ const w=frame.contentWindow,d=w.document,say=x=>out.textContent=x
+ const wait=t=>new Promise(r=>setTimeout(r,t))
+ const next=()=>new Promise(r=>w.requestAnimationFrame(r))
+ const game=()=>d.getElementById('game')
+ async function test(label,ready){
+ let start=0,prev=0,n=0,slow=0,sec=0
+ for(;;){
+ const now=await next()
+ if(document.hidden||!ready()){
+ start=prev=n=slow=sec=0
+ say(label==='Hero'?'Scroll to the top to start':'Tap the game and play for 10 seconds')
+ continue
+ }
+ if(!start){start=prev=now;continue}
+ n++;if(now-prev>25)slow++;prev=now
+ const left=Math.ceil((10000-now+start)/1000)
+ if(left!==sec){sec=left;say(label+' · '+left+'s remaining')}
+ if(now-start>=10000)return label+' '+(n*1000/(now-start)).toFixed(1)+' fps · '+slow+' frames over 25 ms'
+ }
+ }
+ say('Keep this tab open. Hero test starts in 3s.');await wait(3000)
+ const hero=await test('Hero',()=>w.scrollY<5&&d.querySelector('.stage canvas'))
+ w.location.hash='jump';await wait(1000)
+ const run=await test('Game',()=>game()?.dataset.status==='running')
+ say(hero+'\n'+run+'\n'+w.innerWidth+' × '+w.innerHeight+' · '+(w.matchMedia('(prefers-reduced-motion: reduce)').matches?'Reduced motion':'Full motion')+'\nScreenshot this result. Nothing is uploaded.')
+}
+</script></html>
