@@ -1,0 +1,21 @@
+{
+  "updated": "21 Dec 2026",
+  "checks": [
+    {
+      "label": "Beat map",
+      "done": true
+    },
+    {
+      "label": "Full course simulation",
+      "done": true
+    },
+    {
+      "label": "Touch and keyboard",
+      "done": true
+    },
+    {
+      "label": "Next up — check frame pacing on a physical phone.",
+      "done": false
+    }
+  ]
+}

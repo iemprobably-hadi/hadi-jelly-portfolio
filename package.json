@@ -1,0 +1,36 @@
+{
+  "name": "hadi-jelly-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit && npm run lint && npm test",
+    "test": "node --test tests/core.test.js",
+    "lint": "eslint src --max-warnings=0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:browser": "playwright test",
+    "predev": "node ensure-music.mjs",
+    "prebuild": "node ensure-music.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "three": "^0.180.0",
+    "@react-spring/web": "10.1.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "eslint": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@axe-core/playwright": "^4.10.2"
+  }
+}

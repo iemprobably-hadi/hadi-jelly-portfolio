@@ -1,0 +1,1 @@
+export default [{files:['src/**/*.js'],languageOptions:{ecmaVersion:'latest',sourceType:'module'},rules:{'no-dupe-keys':'error','no-unreachable':'error','no-unsafe-finally':'error','no-unused-vars':['error',{args:'none'}],'no-const-assign':'error','no-dupe-args':'error'}}]
