@@ -61,7 +61,9 @@ export function advance(g,dt,sfx=()=>{}){
 export function jump(host,state){
  host.innerHTML='<canvas tabindex="0" id="game" width="1120" height="540" role="button" aria-label="Pulse Jump. Tap or hold to jump. Escape freezes."></canvas><output id="score"></output><small>Tap, Space or ↑ to jump · Hold to repeat · Esc to freeze</small>'
  const canvas=host.querySelector('canvas'),c=canvas.getContext('2d'),score=host.querySelector('output')
- c.scale(2,2)
+ const scale=innerWidth<600?1.25:2
+ canvas.width=560*scale;canvas.height=Math.round(270*scale)
+ c.scale(scale,scale)
  const audio=state.audio
  let g=fresh(),running=false,attempt=0,mode='Tap to start',frame=0,last=0,time=0,particles=[],shake=0,visible=false,record=0,best=0,accent
  try{record=+localStorage.pulseBest||0;best=+localStorage.pulsePercent||0}catch{}
@@ -76,14 +78,14 @@ export function jump(host,state){
      accent=getComputedStyle(document.documentElement).getPropertyValue('--tint').trim()
      if(!attempt||g.won)reset()
      else audio.game(true)
-     running=true;mode='';last=0
+     state.playing=true;running=true;mode='';last=0
    }
    g.held=true;g.buffer=.1
  }
  function release(){g.held=false}
  function freeze(){
    if(!running)return
-   release();save();running=false;mode='Tap to resume';audio.game(false);draw()
+   release();save();state.playing=false;running=false;mode='Tap to resume';audio.game(false);draw()
  }
  function key(e){
    if(e.key==='Escape'){freeze();return}
@@ -192,5 +194,5 @@ export function jump(host,state){
  }
  accent=getComputedStyle(document.documentElement).getPropertyValue('--tint').trim()
  draw();frame=requestAnimationFrame(loop)
- return ()=>{watcher.disconnect();cancelAnimationFrame(frame);audio.game(false);window.removeEventListener('keydown',key);window.removeEventListener('keyup',up);document.removeEventListener('visibilitychange',hide)}
+ return ()=>{state.playing=false;watcher.disconnect();cancelAnimationFrame(frame);audio.game(false);window.removeEventListener('keydown',key);window.removeEventListener('keyup',up);document.removeEventListener('visibilitychange',hide)}
 }

@@ -182,6 +182,7 @@ export function actor(makeRenderer,state,onManual,pop){
       brand(id,tint);invalidate()
     }
     if(pos.changed)dirty=true
+    if(state.playing&&!dirty&&down===null&&phase>=1&&!pos.changed)return
         if(dock==='aboutSlot'&&state.buddy!==undefined)pos.shape=state.buddy
     else if(dock!=='aboutSlot')state.buddy=undefined
     if(pos.shape!==wanted){
@@ -210,9 +211,9 @@ export function actor(makeRenderer,state,onManual,pop){
     if(down!==null)rest=0
     else rest+=dt
     if(!state.paused&&raw>.026&&raw<1)slow+=raw>.1?4:1;else slow=Math.max(0,slow-1)
-    if(slow>7){quality=Math.max(.61,quality-.18);slow=0}
-    else if(raw<.020&&slow===0)quality=Math.min(1.35,quality+.001)
-    const desired=clamp(Math.round(width*Math.min(quality,window.devicePixelRatio||1)/32)*32,128,768)
+    if(slow>7){quality=Math.max(.25,quality*(raw>.075?.55:.85));slow=0}
+    else if(raw<.020&&slow===0)quality=Math.min(1.35,quality+.004)
+    const desired=clamp(Math.round(width*Math.min(quality,window.devicePixelRatio||1)/32)*32,96,768)
     if(Math.abs(desired-size)>=Math.max(48,size*.24)||(!pos.changed&&Math.abs(desired-size)>=32))size=desired
     phase=state.paused?1:Math.min(1,phase+Math.min(.12,raw)*tuning.speed/.88)
     if(phase>=.5&&form!==wanted){form=wanted;wave.v=state.paused?0:1.65;fallback()}
